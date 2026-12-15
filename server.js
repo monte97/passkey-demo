@@ -88,6 +88,8 @@ app.post('/api/passkeys/register/verify', requireLogin, async (req, res) => {
   if (!verification.verified) return res.status(400).json({ error: 'Registrazione non valida' });
 
   const { credential, credentialBackedUp } = verification.registrationInfo;
+  // La specifica chiede di rifiutare un ID già registrato: altrimenti sovrascrivi la passkey di un altro
+  if (db.getCredential(credential.id)) return res.status(400).json({ error: 'Passkey già registrata' });
   db.saveCredential({
     id: credential.id,
     publicKey: credential.publicKey,
