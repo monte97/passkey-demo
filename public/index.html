@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Mio Negozio · passkey demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    button { padding: .5rem 1rem; margin-top: .5rem; }
+    #status { font-family: monospace; white-space: pre-wrap; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Mio Negozio</h1>
+
+  <section id="anonymous">
+    <h2>Entra</h2>
+    <button id="login-passkey">Entra con una passkey</button>
+    <p>oppure, come hai sempre fatto:</p>
+    <input id="username" placeholder="nome utente" autocomplete="username">
+    <button id="login-demo">Entra senza passkey</button>
+  </section>
+
+  <section id="logged" hidden>
+    <h2>Ciao, <span id="who"></span></h2>
+    <button id="add-passkey">Aggiungi una passkey</button>
+    <ul id="passkeys"></ul>
+    <button id="logout">Esci</button>
+  </section>
+
+  <p id="status"></p>
+
+  <script src="/vendor/index.umd.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
