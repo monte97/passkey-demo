@@ -81,3 +81,7 @@ La demo tiene tutto il minimo indispensabile. In un'applicazione vera servono an
 - un rate limit sulla rotta che genera le opzioni di login, che è pubblica;
 - una pagina dove l'utente vede, rinomina e rimuove le sue passkey, e un'altra strada per entrare se le perde tutte;
 - errori della libreria nei log, e all'utente un messaggio generico.
+
+## Licenza
+
+MIT, vedi [LICENSE](LICENSE).
