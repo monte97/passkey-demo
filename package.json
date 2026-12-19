@@ -1,23 +1,15 @@
 {
   "name": "passkey-demo",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
   "scripts": {
-    "test": "playwright test",
     "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
   "dependencies": {
     "@simplewebauthn/browser": "^14.2.0",
     "@simplewebauthn/server": "^14.2.1",
     "express": "^5.3.0",
     "express-session": "^1.19.0"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.66.0"
   }
 }
