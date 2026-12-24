@@ -34,6 +34,7 @@ Se non hai un dispositivo con le passkey, puoi usare quello virtuale di Chrome: 
 | `server.js` | Le rotte: login della demo, opzioni e verifica per aggiungere una passkey, opzioni e verifica per entrare |
 | `db.js` | Utenti e passkey in memoria, si svuotano a ogni riavvio. In un'app vera sono una tabella delle passkey e un campo in più sull'utente |
 | `public/` | La pagina, che usa `@simplewebauthn/browser` |
+| `tests/` | Playwright con l'authenticator virtuale di Chrome: le passkey si creano e si usano senza impronta vera |
 
 Le rotte delle passkey:
 
@@ -55,6 +56,17 @@ Al login, la verifica segue quest'ordine:
 5. l'utente è ancora attivo.
 
 Solo allora la sessione viene rigenerata e l'utente entra. All'aggiunta, il server rifiuta anche un ID di passkey già registrato.
+
+## Test
+
+```bash
+npx playwright install chromium
+npm test
+```
+
+I test aprono Chrome con un authenticator virtuale, aggiungono una passkey, escono e rientrano. Controllano anche che una seconda passkey sullo stesso dispositivo venga rifiutata e che una risposta di login non si possa rimandare. Il test del login senza passkey dura circa un minuto: aspetta che il browser chiuda la cerimonia allo scadere del timeout.
+
+Gli stessi test girano a ogni push con GitHub Actions, vedi `.github/workflows/test.yml`.
 
 ## Configurazione
 

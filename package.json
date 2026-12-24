@@ -6,7 +6,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "playwright test"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.2.0",
@@ -14,5 +15,8 @@
     "express": "^5.3.0",
     "express-session": "^1.19.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
 }
